@@ -2475,6 +2475,26 @@ const Dock = memo(function Dock() {
 											? t("ui.dock.allWindows")
 											: t("ui.dock.window")}
 									</div>
+									{contextMenu.app.path !== "start" && (
+										<div
+											className="menu-item quit"
+											onClick={async () => {
+												// Force-quits the app like Task Manager: its windows'
+												// processes plus every other copy of its executable.
+												const app = contextMenu.app!;
+												const hwnds =
+													app.all_hwnds?.map(([hwnd]) => hwnd) ?? (app.hwnd ? [app.hwnd] : []);
+												closeMenu();
+												await invoke("end_task", {
+													hwnds,
+													// A browser or host runs other apps too: only end this item's own windows.
+													path: isBrowserHost(app.path) || app.executable ? null : app.path
+												}).catch(showActionError);
+											}}
+										>
+											{t("dock.menu.endTask")}
+										</div>
+									)}
 								</>
 							)}
 						</>

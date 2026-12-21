@@ -5,6 +5,7 @@ mod battery;
 mod bluetooth;
 mod buds;
 mod audio_output;
+mod end_task;
 mod claude_usage;
 mod commands;
 mod diagnostics;
@@ -128,6 +129,7 @@ fn main() {
             claude_usage::get_claude_usage,
             audio_output::list_audio_outputs,
             audio_output::set_audio_output,
+            end_task::end_task,
             hide_native_osd,
             open_settings_window,
             close_settings_window,

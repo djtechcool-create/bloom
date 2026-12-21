@@ -193,7 +193,8 @@
 			"resetIcon": "Restablecer ícono",
 			"addApp": "Agregar app al dock...",
 			"bloomOptions": "Opciones de Bloom",
-			"quitApp": "Cerrar {{name}}"
+			"quitApp": "Cerrar {{name}}",
+			"endTask": "Finalizar tarea"
 		},
 		"options": {
 			"openSettings": "Abrir Configuración",

@@ -32,4 +32,5 @@ npx tauri build --no-bundle -c '{\"build\":{\"beforeBuildCommand\":\"npm run bui
 - `src/components/AudioPanel.*` y `src-tauri/src/audio_output.rs`: pestaña Sonido del notch.
 - `src/Dock.tsx` y `.css` (`dock-desktop-sliver`), más `commands.rs` (`ShowDesktop`): botón para ir al escritorio.
 - `src-tauri/src/services.rs` (`side_edge_*`): espera antes de mostrar volumen y brillo en los bordes.
+- `src-tauri/src/end_task.rs` y el menú del dock en `src/Dock.tsx`: "Finalizar tarea".
 - `src-tauri/src/updater.rs`: actualizador propio desde GitHub Releases.

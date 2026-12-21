@@ -17,17 +17,26 @@ $env:CARGO_HOME = 'D:\Rust\cargo'
 $env:npm_config_cache = 'D:\npm-cache'
 $env:PATH = "D:\Rust\cargo\bin;$env:PATH"
 
-# La misma version en los tres archivos
-(Get-Content package.json -Raw) -replace '"version": "[^"]+"', "`"version`": `"$Version`"" | Set-Content package.json -NoNewline -Encoding utf8
-$conf = 'src-tauri\tauri.conf.json'
-(Get-Content $conf -Raw) -replace '(?m)^  "version": "[^"]+"', "  `"version`": `"$Version`"" | Set-Content $conf -NoNewline -Encoding utf8
-$cargo = 'src-tauri\Cargo.toml'
-(Get-Content $cargo -Raw) -replace '(?m)^version = "[^"]+"', "version = `"$Version`"" | Set-Content $cargo -NoNewline -Encoding utf8
+# La misma version en los tres archivos. Se escriben en UTF-8 sin BOM:
+# Set-Content -Encoding utf8 de Windows PowerShell agrega un BOM que rompe la compilacion.
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+function Set-Version($File, $Pattern, $Value) {
+	$path = Join-Path $PSScriptRoot $File
+	$text = [IO.File]::ReadAllText($path) -replace $Pattern, $Value
+	[IO.File]::WriteAllText($path, $text, $utf8)
+}
+Set-Version 'package.json' '(?m)^  "version": "[^"]+"' "  `"version`": `"$Version`""
+Set-Version 'src-tauri\tauri.conf.json' '(?m)^  "version": "[^"]+"' "  `"version`": `"$Version`""
+Set-Version 'src-tauri\Cargo.toml' '(?m)^version = "[^"]+"' "version = `"$Version`""
 
 if (-not (Test-Path node_modules)) { npm install --no-package-lock }
 npm install --no-save --no-package-lock @tauri-apps/plugin-dialog@2.8.4
 
-npx tauri build --no-bundle -c '{\"build\":{\"beforeBuildCommand\":\"npm run build\"}}'
+# Windows PowerShell rompe las comillas del JSON en la linea de comandos, asi que va en un archivo
+$cfg = Join-Path $PSScriptRoot "src-tauri\target\publicar.json"
+New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null
+Set-Content $cfg '{"build":{"beforeBuildCommand":"npm run build"}}' -Encoding ascii
+npx tauri build --no-bundle -c $cfg
 if ($LASTEXITCODE -ne 0) { throw "La compilacion fallo" }
 $exe = 'src-tauri\target\release\bloom.exe'
 
