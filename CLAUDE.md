@@ -4,10 +4,11 @@ Es una copia modificada de [little-systems/bloom](https://github.com/little-syst
 
 ## Reglas del dueño
 - Responde en español, simple y sin tecnicismos.
-- **Todo va en el disco D, nada en el C:** toolchain, cachés, descargas y la instalación.
+- **En la laptop (la que tiene disco D): todo va en D, nada en C** (toolchain, cachés, descargas e instalación). La PC de casa solo tiene disco C, así que ahí se usa C.
 - No hagas push ni publiques versiones sin que el dueño lo pida.
 
 ## Compilar (sin bun: se usa npm, sin lockfile)
+Las rutas de abajo son las de la laptop. En una PC sin disco D, quita las variables de entorno y usa las rutas por defecto.
 ```powershell
 $env:RUSTUP_HOME='D:\Rust\rustup'; $env:CARGO_HOME='D:\Rust\cargo'; $env:npm_config_cache='D:\npm-cache'; $env:PATH="D:\Rust\cargo\bin;$env:PATH"
 npm install --no-package-lock
